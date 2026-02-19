@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Build / output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Logs and debug
+*.log
+npm-debug.log*
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Uploads (optional: remove if you want to track uploads)
+apps/api/uploads/
+
+# Keep env examples so others know what to set
+!.env.example
+!.env.local.example
+!.env*.example
