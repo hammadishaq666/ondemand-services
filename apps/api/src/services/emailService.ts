@@ -18,6 +18,9 @@ export async function sendVerificationOtp(email: string, otp: string): Promise<v
       <p>If you didn't request this, you can ignore this email.</p>
     `,
     });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Verification email sent to', email);
+    }
   } catch (err) {
     const message = (err as Error).message;
     console.error('Send mail failed:', message);

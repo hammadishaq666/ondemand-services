@@ -31,15 +31,21 @@ export async function register(
       role: user.role as 'user' | 'provider' | 'admin',
     };
     let verificationEmailSent = false;
+    let verificationEmailError: string | undefined;
     try {
       await authService.sendVerificationOtp(user.email);
       verificationEmailSent = true;
     } catch (sendErr) {
-      console.error('Send verification OTP after register failed:', (sendErr as Error).message);
+      const err = sendErr as Error & { statusCode?: number };
+      verificationEmailError = err.message;
+      console.error('Send verification OTP after register failed:', err.message);
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('Full error:', err);
+      }
     }
     sendSuccess(
       res,
-      { ...payload, verificationEmailSent },
+      { ...payload, verificationEmailSent, ...(verificationEmailError && { verificationEmailError }) },
       verificationEmailSent ? 'User registered. Check your email for the verification code.' : 'User registered. You can request a verification code on the next screen.',
       201
     );

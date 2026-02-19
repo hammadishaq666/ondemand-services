@@ -19,10 +19,18 @@ let cachedTransporter: nodemailer.Transporter | null = null;
 
 function createTransporter(): nodemailer.Transporter {
   const config = getConfig();
+  const useGmail = config.host.includes('gmail.com');
+  if (useGmail && config.auth) {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: config.auth as { user: string; pass: string },
+      tls: { rejectUnauthorized: process.env.NODE_ENV === 'production' },
+    } as nodemailer.TransportOptions);
+  }
   return nodemailer.createTransport({
     host: config.host,
     port: config.port,
-    secure: config.secure,
+    secure: config.port === 465,
     auth: config.auth,
     tls: { rejectUnauthorized: process.env.NODE_ENV === 'production' },
   });
@@ -52,6 +60,7 @@ export async function verifyEmailTransport(): Promise<void> {
   } catch (err) {
     const msg = (err as Error).message;
     console.error('Email transport verify failed:', msg);
-    console.error('Check SMTP_HOST matches your provider (e.g. smtp.gmail.com for Gmail, smtp.ethereal.email only for Ethereal test accounts).');
+    console.error('For Gmail: use an App Password (Google Account → Security → 2-Step Verification → App passwords), not your normal password.');
+    console.error('Check SMTP_HOST matches your provider (e.g. smtp.gmail.com for Gmail).');
   }
 }

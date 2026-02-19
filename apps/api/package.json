@@ -9,6 +9,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "nodemon --exec ts-node --transpile-only src/index.ts",
+    "seed:categories": "node database/seed-categories.js",
+    "seed:admin": "node database/seed-admin.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

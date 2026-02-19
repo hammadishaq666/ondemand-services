@@ -60,7 +60,7 @@ const INVALID_CREDENTIALS_MSG = 'Invalid email or password';
 export async function findAccountsByEmail(email: string): Promise<User[]> {
   const normalizedEmail = email.toLowerCase().trim();
   return User.findAll({
-    where: { email: normalizedEmail, isActive: true },
+    where: { email: normalizedEmail },
     order: [['role', 'ASC']],
   });
 }
@@ -122,7 +122,7 @@ export async function loginWithRole(
 ): Promise<{ token: string; user: UserPayload }> {
   const normalizedEmail = email.toLowerCase().trim();
   const user = await User.findOne({
-    where: { email: normalizedEmail, role, isActive: true },
+    where: { email: normalizedEmail, role },
   });
   if (!user) {
     const error = new Error(INVALID_CREDENTIALS_MSG);
@@ -168,14 +168,15 @@ export function verifyToken(token: string): UserPayload {
 }
 
 export async function sendVerificationOtp(email: string): Promise<void> {
-  const normalizedEmail = email.toLowerCase();
-  const user = await User.findOne({ where: { email: normalizedEmail } });
-  if (!user) {
+  const normalizedEmail = email.toLowerCase().trim();
+  const accounts = await User.findAll({ where: { email: normalizedEmail } });
+  if (accounts.length === 0) {
     const error = new Error('No account found with this email');
     (error as Error & { statusCode?: number }).statusCode = 404;
     throw error;
   }
-  if (user.emailVerified) {
+  const hasUnverified = accounts.some((u) => !u.emailVerified);
+  if (!hasUnverified) {
     const error = new Error('Email is already verified');
     (error as Error & { statusCode?: number }).statusCode = 400;
     throw error;
@@ -188,7 +189,7 @@ export async function sendVerificationOtp(email: string): Promise<void> {
 }
 
 export async function verifyEmail(email: string, otp: string): Promise<UserPayload> {
-  const normalizedEmail = email.toLowerCase();
+  const normalizedEmail = email.toLowerCase().trim();
   const record = await VerificationOtp.findOne({
     where: { email: normalizedEmail },
     order: [['createdAt', 'DESC']],
@@ -209,7 +210,9 @@ export async function verifyEmail(email: string, otp: string): Promise<UserPaylo
     (error as Error & { statusCode?: number }).statusCode = 400;
     throw error;
   }
-  const user = await User.findOne({ where: { email: normalizedEmail } });
+  const accounts = await User.findAll({ where: { email: normalizedEmail } });
+  const unverified = accounts.find((u) => !u.emailVerified);
+  const user = unverified ?? accounts[0];
   if (!user) {
     const error = new Error('User not found');
     (error as Error & { statusCode?: number }).statusCode = 404;

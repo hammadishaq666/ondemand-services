@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { LoginForm } from '@/components/auth';
+import { LoginFormWrapper } from '@/components/auth';
 
 export default function LoginPage() {
   return (
@@ -20,7 +20,7 @@ export default function LoginPage() {
           </p>
         </div>
         <Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
-          <LoginForm />
+          <LoginFormWrapper />
         </Suspense>
       </div>
       <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">

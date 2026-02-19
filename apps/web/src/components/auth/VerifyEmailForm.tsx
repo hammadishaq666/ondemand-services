@@ -19,6 +19,7 @@ type FormData = z.infer<typeof schema>;
 export function VerifyEmailForm() {
   const searchParams = useSearchParams();
   const emailFromQuery = searchParams.get('email') || '';
+  const emailErrorFromQuery = searchParams.get('emailError') || null;
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [resendSuccess, setResendSuccess] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
@@ -85,6 +86,11 @@ export function VerifyEmailForm() {
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {emailErrorFromQuery && (
+          <Alert variant="error" title="Email could not be sent">
+            We couldn&apos;t send the verification code. Use &quot;Resend code&quot; below. {emailErrorFromQuery}
+          </Alert>
+        )}
         {submitError && (
           <Alert variant="error" title="Error">
             {submitError}

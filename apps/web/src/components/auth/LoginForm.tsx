@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -19,13 +18,11 @@ type FormData = z.infer<typeof schema>;
 function getDashboardRedirect(role: string, defaultRedirect: string): string {
   const r = role?.toLowerCase();
   if (r === 'provider') return '/provider/dashboard';
-  if (r === 'admin') return '/admin';
+  if (r === 'admin') return '/admin/dashboard';
   return defaultRedirect.startsWith('/') ? defaultRedirect : '/dashboard';
 }
 
-export function LoginForm() {
-  const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/dashboard';
+export function LoginForm({ redirect = '/dashboard' }: { redirect?: string }) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [roleSelection, setRoleSelection] = useState<{
     email: string;

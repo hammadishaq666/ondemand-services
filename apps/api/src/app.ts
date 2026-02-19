@@ -7,6 +7,7 @@ import providerRoutes from './routes/providerRoutes';
 import userRoutes from './routes/userRoutes';
 import servicesRoutes from './routes/servicesRoutes';
 import userBookingRoutes from './routes/userBookingRoutes';
+import adminRoutes from './routes/adminRoutes';
 import { errorHandler } from './middleware/errorHandler';
 import * as categoryController from './controllers/categoryController';
 
@@ -24,6 +25,7 @@ app.use('/services', servicesRoutes);
 app.use('/user', userRoutes);
 app.use('/bookings', userBookingRoutes);
 app.use('/provider', providerRoutes);
+app.use('/admin', adminRoutes);
 
 app.get('/health', (_req, res) => {
   res.json({ success: true, message: 'OK' });

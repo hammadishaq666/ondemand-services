@@ -16,14 +16,13 @@ export interface UserAttributes {
   emailVerified: boolean;
   phone: string | null;
   profileImage: string | null;
-  isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export type UserCreationAttributes = Optional<
   UserAttributes,
-  'id' | 'emailVerified' | 'phone' | 'profileImage' | 'isActive' | 'createdAt' | 'updatedAt'
+  'id' | 'emailVerified' | 'phone' | 'profileImage' | 'createdAt' | 'updatedAt'
 >;
 
 export class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
@@ -35,7 +34,6 @@ export class User extends Model<UserAttributes, UserCreationAttributes> implemen
   declare emailVerified: boolean;
   declare phone: string | null;
   declare profileImage: string | null;
-  declare isActive: boolean;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -82,12 +80,6 @@ User.init(
       type: DataTypes.STRING(500),
       allowNull: true,
       field: 'profile_image',
-    },
-    isActive: {
-      type: DataTypes.BOOLEAN,
-      allowNull: false,
-      defaultValue: true,
-      field: 'is_active',
     },
     createdAt: {
       type: DataTypes.DATE,

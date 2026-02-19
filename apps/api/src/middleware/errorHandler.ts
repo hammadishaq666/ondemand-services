@@ -16,7 +16,7 @@ export function errorHandler(
   let message = err.message || 'Internal server error';
 
   if (err.name === 'SequelizeUniqueConstraintError') {
-    message = 'Email already registered';
+    message = 'An account with this email already exists for this role.';
     sendError(res, message, 409);
     return;
   }
@@ -27,6 +27,9 @@ export function errorHandler(
   }
   if (err.name && err.name.startsWith('Sequelize')) {
     message = 'Database error';
+    const seqErr = err as Error & { parent?: { message?: string }; original?: { message?: string } };
+    const detail = seqErr.parent?.message ?? seqErr.original?.message ?? seqErr.message;
+    console.error('Sequelize error:', err.name, detail);
     sendError(res, message, 500);
     return;
   }

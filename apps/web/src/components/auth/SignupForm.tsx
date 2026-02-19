@@ -53,7 +53,10 @@ export function SignupForm() {
           localStorage.setItem('user', JSON.stringify(res.data));
         }
         const email = encodeURIComponent(res.data.email);
-        window.location.href = `/verify-email?email=${email}`;
+        const params = new URLSearchParams({ email: res.data.email });
+        const err = (res.data as { verificationEmailError?: string }).verificationEmailError;
+        if (err) params.set('emailError', err);
+        window.location.href = `/verify-email?${params.toString()}`;
       }
     } catch (err: unknown) {
       const e = err as { message?: string; errors?: Record<string, string[]> };
