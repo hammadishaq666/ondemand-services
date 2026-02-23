@@ -19,7 +19,7 @@ All other requirements are followed as specified.
 | Layer | Required | Current |
 |-------|----------|---------|
 | **Backend** | Node.js, TypeScript, MySQL, REST APIs, (Express/Sequelize recommended) | ✅ Node.js, TypeScript, Express, MySQL, Sequelize |
-| **Admin Panel** | Next.js, TypeScript | ✅ `apps/admin` (Next.js, TypeScript) |
+| **Admin Panel** | Next.js, TypeScript | ✅ `apps/web` (admin routes under `/admin`) |
 | **User App** | React Native (see exception above) | ✅ Next.js in `apps/web` (TypeScript) |
 | **Server state** | React Query | ⏳ To add when we build list/bookings flows |
 | **Database** | MySQL, relational schema (Users, Roles, Services, Bookings) | ✅ MySQL + Sequelize; Users + Roles done; Services, Bookings next |
@@ -78,7 +78,7 @@ All other requirements are followed as specified.
 
 | Requirement | Status |
 |-------------|--------|
-| Clean folder structure | ✅ `apps/api`, `apps/web`, `apps/admin`; `src/config`, `controllers`, `models`, `routes`, `middleware`, `services`, `utils`, `types` |
+| Clean folder structure | ✅ `apps/api`, `apps/web`; `src/config`, `controllers`, `models`, `routes`, `middleware`, `services`, `utils`, `types` |
 | Readable, maintainable code | ✅ TypeScript, layered API, shared UI components |
 | Environment-based configuration | ✅ `.env` / `env.example` for API; `NEXT_PUBLIC_*` for frontends |
 | API documentation (README or Postman) | ⏳ To add when APIs are stable |

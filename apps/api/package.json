@@ -28,8 +28,7 @@
     "multer": "^2.0.2",
     "mysql2": "^3.17.3",
     "nodemailer": "^8.0.1",
-    "sequelize": "^6.37.7",
-    "sequelize-cli": "^6.6.5"
+    "sequelize": "^6.37.7"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
